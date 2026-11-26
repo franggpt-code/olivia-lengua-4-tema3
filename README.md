@@ -1,68 +1,57 @@
-# 📖 Lengua Castellana 4.º de Primaria · Tema 3: «Prefijos, Palabras Llanas y Demostrativos»
+# 📖 Lengua Castellana 4.º de Primaria · Tema 3: «Prefijos, Palabras Llanas y Demostrativos» (v2.0)
 
-Aplicación web interactiva, pedagógica y lúdica diseñada especialmente para **Olivia (4.º de Educación Primaria)** para repasar, comprender a fondo los conceptos y sacar un 10 en el examen oficial de Lengua Castellana sobre el **Tema 3: «Prefijos, Palabras Llanas, Demostrativos, Obras Narrativas y el Anuncio»** (Colección *CLAVES · Construyendo Mundos*, Grazalema–Santillana).
+Aplicación web interactiva, pedagógica y lúdica diseñada especialmente para **Olivia (4.º de Educación Primaria)** para repasar, comprender a fondo los conceptos y sacar un 10 en el control de Lengua Castellana sobre el **Tema 3** (Colección *CLAVES · Construyendo Mundos*, Grazalema–Santillana).
 
-Basada conceptualmente en el libro y en el modelo oficial de examen (Modelo A y Modelo B), pero con **situaciones originales, personajes propios (Olivia, Lucas, Mateo, Valentina, el erizo Simón y la comadreja Leo)** para entrenar la comprensión lingüística real sin memorizar preguntas de forma mecánica.
+Basada conceptualmente en el libro y en los controles de evaluación (Modelo A y Modelo B, pp. 29–36), pero con **lecturas originales, personajes propios (la comadreja Gala, el erizo Simón, el castor Tomás, Olivia, Lucas, Mateo y Valentina) y ejercicios activos sin pistas chivatas** para entrenar la comprensión real.
 
 ---
 
 ## 🌟 Características y Módulos Principales (7 Vistas Estándar)
 
 1. **🏠 Inicio (Home):**
-   - Hero banner de alto contraste (WCAG AAA) con paleta cálida ámbar/naranja/índigo.
-   - Resumen del progreso de Olivia con barra visual y contador de estrellas ⭐ acumulables.
-   - Accesos directos a todos los módulos interactivos y expositor de medallas desbloqueadas.
+   - Hero banner de alto contraste (**WCAG AAA**) en paleta cálida ámbar/naranja/índigo.
+   - Barra de progreso general, medallas coleccionables y contador de estrellas ⭐ acumulables persistido en `localStorage`.
 
-2. **🎯 Misiones Didácticas (5 Misiones Secuenciales con 25 Retos Formativos):**
-   - **Misión 1: Detectives del Prefijo (des-, in-, sub-, re-, pre-):** Partículas que van delante de la raíz para formar palabras derivadas, significados de negación, posición inferior, repetición y anterioridad, y la regla ortográfica de `im-` ante *p* y *b*.
-   - **Misión 2: El Cazador de Palabras Trampa y Raíces Ocultas:** Discriminar prefijos reales de palabras raíz (*deseo, delgado, premio, reloj, regalo*), variantes `i-` ante *l* y *r* (*ilegal, irresponsable*), y la prueba del descarte para comprobar si existe una raíz real con significado propio.
-   - **Misión 3: El Guardián de las Palabras Llanas y la Regla Invertida:** Identificación de la sílaba tónica penúltima, regla de tilde en consonante distinta de *-n* o *-s*, y la gran pregunta trampa de examen: por qué *examen, origen, joven, volumen* no llevan tilde en singular.
-   - **Misión 4: Exploradores de los Demostrativos (Cercanía, Distancia Media y Lejanía):** Distancias espaciales y temporales (*este, ese, aquel*), concordancia en género y número, y uso de formas neutras (*esto, eso, aquello*).
-   - **Misión 5: Maestros de la Narración y el Gran Anuncio:** Elementos de la narración (narrador, personajes, marco y argumento), clases de obras narrativas (cuento, novela, fábula y leyenda) y los 5 componentes clave de un cartel publicitario persuasivo.
+2. **🎯 Misiones Didácticas (5 Misiones × 5 Retos = 25 Desafíos Variados):**
+   - Alterna razonamiento (`multiple_choice`), escritura con pista desplegable (`input`), caza de palabras (`tap_words`), corrección de tildes en cuadrícula (`accent_grid`) y en párrafo (`accent_text`), y clasificación por filas (`classify_row`).
+   - **Misión 1:** Detectives del Prefijo (`des-`, `in-`, `sub-`, `re-`, `pre-`).
+   - **Misión 2:** El Cazador de Trampas y Variantes (`in-` / `im-` / `i-`).
+   - **Misión 3:** El Guardián de las Palabras Llanas y la Trampa de `examen`.
+   - **Misión 4:** Exploradores de los Demostrativos (3 distancias y formas neutras).
+   - **Misión 5:** Obras Narrativas y el Gran Anuncio.
 
 3. **🏆 Simulador de Examen:**
-   - **Prueba A: Caso Competencial («El Artefacto Misterioso de la Comadreja Leo»):** 10 ejercicios prácticos contextualizados con una historia narrativa en el río ante el sabio castor Tomás.
-   - **Prueba B: Control Oficial de Saberes Básicos (Curricular Formal):** 10 preguntas de conceptos directos, ejercicios de tildes con justificación escrita formal, morfología de demostrativos y preguntas trampa.
-   - **Tipologías Variadas de Preguntas Reales de Papel:**
-     - `fill_blanks` (rellenar huecos con banco interactivo de chips tecleables o clicables).
-     - `text_input` (escribir respuestas y justificaciones ortográficas).
-     - `classify_inputs` (clasificar palabras con prefijo vs. palabras raíz, o con tilde vs. sin tilde).
-     - `choice` (opciones múltiples con razonamiento didáctico).
-   - Corrección inteligente y tolerante (admite acentos, mayúsculas, signos y espacios).
-   - Informe pedagógico detallado con nota sobre 10, desglose pregunta a pregunta, explicaciones didácticas de cada fallo, confeti y acceso al diploma.
+   - **Prueba A (Caso Competencial — «La Brújula Submarina del Valle»):** Lectura accesible en todo el examen (panel plegable con locución), caza de prefijos, corrección de tildes en párrafo real, regla formal de llanas, análisis morfológico de demostrativos, lista abierta de 3 obras narrativas y redacción de un anuncio publicitario.
+   - **Prueba B (Control de Saberes Básicos y Preguntas Trampa):** Producción abierta de 6 palabras con `sub-`, `des-`, `re-` (validador morfológico que rechaza trampas y duplicados), antónimos con `in-/im-/i-` sin pistas chivatas, cuadrícula de 12 llanas sin tilde previa, demostrativos por análisis y clasificación de géneros literarios.
+   - Corrección inteligente y tolerante (tildes, mayúsculas, puntuación) con puntuación parcial equitativa, informe pregunta a pregunta y enlace al Diploma.
 
 4. **⚡ Desafío Express (Test Infinito):**
-   - Generador aleatorio de preguntas rápidas con contador de racha para entrenar en momentos libres.
+   - Banco de **24 preguntas rápidas** con barajado aleatorio Fisher-Yates de las 4 opciones en cada ronda y contador de racha.
 
 5. **🕹️ Arcade Contrarreloj (45 Segundos):**
-   - 3 Modalidades contrarreloj:
-     1. *¿Prefijo Real o Trampa?* (Clasifica a toda velocidad palabras con prefijo auténtico frente a palabras raíz).
-     2. *¿Lleva Tilde o No? (Llanas)* (Decide en un segundo según la regla V-N-S invertida).
-     3. *Radar de Distancias* (Cercanía vs. Lejanía con demostrativos).
-   - Multiplicadores de combo, aviso sonoro y récord personal guardado.
+   - **Modo 1:** *¿Prefijo Real o Trampa?* (24 palabras).
+   - **Modo 2:** *¿Lleva Tilde o No? (Llanas)* — palabras mostradas **sin tilde** para entrenar el ojo ortográfico sin pistas visuales.
+   - **Modo 3:** *Radar de Distancias (3 Zonas)* — 3 botones reales (**Cercanía**, **Distancia Media** y **Lejanía**).
+   - Feedback flash instantáneo, multiplicadores de combo, aviso sonoro en los últimos 5 segundos y récord guardado.
 
-6. **🧪 Laboratorio Interactivo:**
-   - **La Máquina Creadora de Prefijos:** Selector interactivo de prefijo + palabra raíz con animación en directo del cambio de significado.
-   - **La Báscula de las Palabras Llanas:** Escáner silábico con penúltima sílaba iluminada y justificaciones de tilde.
-   - **El Radar 3D de Demostrativos:** Mapa espacial de distancias (aquí, ahí, allí) con tabla de concordancia.
-   - **La Agencia de Publicidad de Olivia:** Creador interactivo de anuncios con titular, imagen, características, eslogan y punto de venta.
+6. **🧪 Explorador y Laboratorio Interactivo:**
+   - **Máquina Creadora de Prefijos + Cortador Cazatrampas:** Combina prefijos con raíces y disecciona palabras trampa como *delgado*, *deseo*, *premio* o *reloj*.
+   - **Báscula de Palabras Llanas:** Escáner silábico de 10 palabras con filtros y pastillas silábicas destacando la penúltima sílaba.
+   - **Radar 3D y Constructor de Demostrativos:** Elige distancia, género y número para ver la oración y su análisis morfológico al instante.
+   - **Agencia de Publicidad de Olivia:** 3 plantillas rápidas, selector de iconos, vista previa en cartel y checklist en vivo de los 5 elementos.
 
 7. **📖 Esquemas Visuales y 🎓 Diploma de Honor:**
-   - Resumen esquemático con los 4 bloques clave para repasar antes de entrar al examen.
-   - Diploma Oficial personalizado para Olivia con nombre editable, nota obtenida, fecha automática y botón para imprimir en papel (`window.print()`).
-
-8. **🔊 Accesibilidad y Sonido:**
-   - Web Audio API sintetizado nativo (sin archivos `.mp3` externos).
-   - Síntesis de voz en español para leer preguntas y explicaciones.
-   - Lluvia de confeti local en notas altas y misiones superadas.
+   - 4 tarjetas esquemáticas con bloque `💡 Truco de examen`.
+   - Diploma personalizable con nombre editable (por defecto Olivia), nota persistida, fecha, estrellas e impresión (`window.print()`).
 
 ---
 
 ## 🛡️ Blindaje Visual y Técnico
 
-- **Cabecera Anti-Superposición:** Header 100% sólido `#ffffff !important;` (`sticky top-0 z-index: 100`), sin transparencias ni `backdrop-blur`, garantizando que ninguna tarjeta se solape al hacer scroll.
-- **Hero Banner WCAG AAA:** Clase `.hero-banner` blindada en `style.css` con fondo ámbar sólido oscuro y textos de máximo contraste legible.
-- **Vanilla SPA sin dependencias pesadas:** HTML5, CSS con Tailwind precompilado localmente y JavaScript modular. Carga instantánea y compatibilidad total con iPad y tablets.
+- **Cabecera Anti-Superposición:** Header 100% sólido `#ffffff !important;` (`sticky top-0 z-index: 100`).
+- **Hero Banner WCAG AAA:** Fondo sólido oscuro con gradiente cálido y contraste probado.
+- **Polyfill Completo Tailwind v3 en `css/style.css`:** Respaldo integral sobre `tailwind.min.css` (v2.2.19) para garantizar visibilidad de todos los botones, gradientes, bordes y fondos.
+- **Web Audio API + SpeechSynthesis:** Pitidos sintéticos nativos y lectura en voz alta en español sin `.mp3` externos.
 
 ---
 
@@ -72,34 +61,11 @@ Basada conceptualmente en el libro y en el modelo oficial de examen (Modelo A y 
 cd c:\99_CODIGOFUENTE\Personal\Olivia_4\Lengua_Tema3
 python -m http.server 3000
 ```
-Abre en tu navegador: [http://localhost:3000](http://localhost:3000)
-
-O simplemente haz doble clic sobre el archivo `index.html`.
+Abre en tu navegador: `http://localhost:3000`
 
 ---
 
-## ☁️ Despliegue en Vercel
+## 🌐 Despliegue
 
-1. Repositorio en GitHub: `https://github.com/franggpt-code/olivia-lengua-4-tema3`.
-2. Proyecto desplegado en Vercel: `https://olivia-lengua-4-tema3.vercel.app`.
-
----
-
-## 📁 Estructura del Proyecto
-
-```text
-Lengua_Tema3/
-├── index.html                           # Interfaz SPA interactiva principal con cabecera sólida
-├── css/
-│   ├── tailwind.min.css                 # CSS de Tailwind precompilado localmente
-│   └── style.css                        # Estilos personalizados, colores y print
-├── js/
-│   ├── confetti.min.js                  # Motor de confeti local
-│   ├── audio.js                         # Web Audio API sintético + SpeechSynthesis
-│   ├── data.js                          # Banco curricular estructurado (misiones, tests, arcade)
-│   └── app.js                           # Controlador SPA, navegación, estrellas y diploma
-├── Lengua_4_Tema3_Claves_Santillana.md  # Resumen de saberes curriculares
-├── vercel.json                          # Configuración de despliegue y seguridad
-├── package.json                         # Metadatos del proyecto
-└── README.md                            # Guía completa de uso y despliegue
-```
+- **Producción Vercel:** `https://olivia-lengua-4-tema3.vercel.app`
+- **Repositorio GitHub:** `https://github.com/franggpt-code/olivia-lengua-4-tema3`

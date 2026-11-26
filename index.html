@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="css/style.css">
 
   <!-- Favicon amigable -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
 </head>
 <body class="flex flex-col min-h-full font-sans antialiased text-slate-800 bg-amber-50/20">
 
@@ -234,17 +234,17 @@
                 Prueba A
               </span>
               <h3 class="text-xl font-black text-slate-900 mt-3 mb-2">
-                Caso Competencial: «El Artefacto Misterioso»
+                Caso Competencial: «La Brújula Submarina del Valle»
               </h3>
               <p class="text-xs sm:text-sm text-slate-600 font-semibold leading-relaxed mb-4">
-                El erizo Simón y la comadreja Leo acuden al sabio castor Tomás a la orilla del río. 10 preguntas competenciales con ejercicios de rellenar palabras, respuestas escritas y razonamiento.
+                El erizo Simón y la comadreja Gala acuden al sabio castor Tomás a la orilla del río. 10 retos competenciales: lectura, caza de prefijos, tildes sobre texto real, análisis de demostrativos y redacción de un anuncio.
               </p>
               <div class="flex items-center gap-2 text-xs font-bold text-slate-500 mb-6">
                 <span>⏱️ 10 preguntas</span>
                 <span>•</span>
                 <span>⭐ Puntuación sobre 10</span>
                 <span>•</span>
-                <span>📝 Tipo Santillana</span>
+                <span>📝 Formato real escrito</span>
               </div>
             </div>
             <button onclick="app.startExam('testA')" class="btn-bounce w-full py-3.5 rounded-xl font-black text-sm text-white bg-amber-600 hover:bg-amber-700 shadow-md">
@@ -252,17 +252,17 @@
             </button>
           </div>
 
-          <!-- Prueba B: Curricular Oficial -->
+          <!-- Prueba B: Curricular -->
           <div class="card-playful p-6 flex flex-col justify-between hover:border-amber-400">
             <div>
               <span class="text-xs font-black uppercase tracking-wider text-orange-800 bg-orange-50 px-3 py-1 rounded-full">
                 Prueba B
               </span>
               <h3 class="text-xl font-black text-slate-900 mt-3 mb-2">
-                Control Oficial de Saberes Básicos
+                Control de Saberes Básicos y Preguntas Trampa
               </h3>
               <p class="text-xs sm:text-sm text-slate-600 font-semibold leading-relaxed mb-4">
-                Evaluación formal de contenidos: derivación de prefijos, caza de intrusas, regla de tildes de palabras llanas con justificación escrita, cuadro de demostrativos y géneros narrativos.
+                Evaluación escrita sin pistas chivatas: inventar palabras con prefijos (sub-, des-, re-), cuadrícula de 12 llanas para poner tilde, demostrativos por análisis morfológico y géneros narrativos.
               </p>
               <div class="flex items-center gap-2 text-xs font-bold text-slate-500 mb-6">
                 <span>⏱️ 10 preguntas</span>
@@ -433,6 +433,13 @@
             Olivia
           </h3>
           <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mt-0.5">4.º Educación Primaria · Santillana CLAVES</p>
+        </div>
+
+        <div class="no-print max-w-xs mx-auto mb-5">
+          <label for="diploma-name-input" class="block text-[11px] font-black uppercase tracking-wider text-slate-500 mb-1">
+            ✏️ Personalizar nombre en el diploma:
+          </label>
+          <input type="text" id="diploma-name-input" value="Olivia" oninput="app.updateStudentName(this.value)" placeholder="Nombre de la alumna..." class="w-full px-3 py-2 rounded-xl border-2 border-amber-200 focus:border-amber-600 text-center text-sm font-black text-slate-800 bg-white">
         </div>
 
         <p class="text-xs sm:text-sm text-slate-700 font-semibold max-w-lg mx-auto leading-relaxed mb-6">

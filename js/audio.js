@@ -1,5 +1,5 @@
 // =============================================================================
-// GESTOR DE AUDIO Y SÍNTESIS DE VOZ · SCIENCE 4.º PRIMARIA · TEMA 2
+// GESTOR DE AUDIO Y SÍNTESIS DE VOZ · LENGUA CASTELLANA 4.º PRIMARIA · TEMA 3
 // Web Audio API sintetizado nativo + SpeechSynthesis (Español)
 // Optimizado para iPad, Safari, Chrome y dispositivos táctiles
 // =============================================================================
@@ -80,20 +80,16 @@ class SoundManager {
     this.playTone(580, "triangle", 0.05, 0.08, 0);
   }
 
+  playTick() {
+    if (!this.soundEnabled) return;
+    this.playTone(880, "sine", 0.05, 0.08, 0);
+  }
+
   playCorrect() {
     if (!this.soundEnabled) return;
     this.playTone(523.25, "sine", 0.1, 0.15, 0);       // C5
     this.playTone(659.25, "sine", 0.1, 0.15, 0.08);    // E5
-    this.playTone(783.99, "sine", 0.22, 0.2, 0.16);     // G5
-  }
-
-  playPlantGrow() {
-    if (!this.soundEnabled) return;
-    // Efecto mágico de brote vegetal
-    this.playTone(392.00, "triangle", 0.08, 0.12, 0);     // G4
-    this.playTone(523.25, "triangle", 0.08, 0.14, 0.06);  // C5
-    this.playTone(659.25, "triangle", 0.08, 0.16, 0.12);  // E5
-    this.playTone(1046.50, "sine", 0.25, 0.18, 0.18);     // C6
+    this.playTone(783.99, "sine", 0.22, 0.2, 0.16);    // G5
   }
 
   playError() {
@@ -102,28 +98,34 @@ class SoundManager {
     this.playTone(270, "sawtooth", 0.22, 0.12, 0.1);
   }
 
+  playWrong() {
+    this.playError();
+  }
+
   playSuccess() {
     if (!this.soundEnabled) return;
-    // Fanfarria triunfal botánica
     this.playTone(523.25, "triangle", 0.12, 0.2, 0);     // C5
     this.playTone(659.25, "triangle", 0.12, 0.2, 0.12);  // E5
     this.playTone(783.99, "triangle", 0.14, 0.22, 0.24); // G5
     this.playTone(1046.50, "sine", 0.45, 0.25, 0.38);    // C6
   }
 
+  playCelebration() {
+    this.playSuccess();
+  }
+
   speak(text) {
     if (!this.voiceEnabled || !this.synth) return;
     try {
-      this.synth.cancel(); // Detener cualquier locución previa
+      this.synth.cancel();
       var clean = text.replace(/[*_#`\[\]()]/g, ' ').replace(/\s+/g, ' ').trim();
       if (!clean) return;
 
       var utter = new SpeechSynthesisUtterance(clean);
       utter.lang = "es-ES";
-      utter.rate = 0.95; // Ritmo claro y pausado para niños
+      utter.rate = 0.95;
       utter.pitch = 1.05;
 
-      // Buscar voz en español preferida
       var voices = this.synth.getVoices();
       var esVoice = voices.find(function(v) {
         return v.lang.startsWith("es") && (v.name.includes("Natural") || v.name.includes("Mónica") || v.name.includes("Helena") || v.name.includes("Laura") || v.name.includes("Pablo"));
