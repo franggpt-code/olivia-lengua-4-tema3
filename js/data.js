@@ -1020,3 +1020,11 @@ Y por más que la comadreja protestó y protestó, no tuvo más remedio que devo
     }
   ]
 };
+
+// Exponer globalmente para navegador (incluyendo iOS 12 Safari) y Node
+if (typeof window !== "undefined") {
+  window.LENGUA_DATA = LENGUA_DATA;
+}
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = LENGUA_DATA;
+}

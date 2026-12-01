@@ -114,11 +114,11 @@ class SoundManager {
     this.playSuccess();
   }
 
-  speak(text) {
-    if (!this.voiceEnabled || !this.synth) return;
+  speak(text, force) {
+    if ((!force && !this.voiceEnabled) || !this.synth) return;
     try {
       this.synth.cancel();
-      var clean = text.replace(/[*_#`\[\]()]/g, ' ').replace(/\s+/g, ' ').trim();
+      var clean = String(text || "").replace(/[*_#`\[\]()]/g, ' ').replace(/\s+/g, ' ').trim();
       if (!clean) return;
 
       var utter = new SpeechSynthesisUtterance(clean);
@@ -126,10 +126,10 @@ class SoundManager {
       utter.rate = 0.95;
       utter.pitch = 1.05;
 
-      var voices = this.synth.getVoices();
+      var voices = (typeof this.synth.getVoices === "function") ? (this.synth.getVoices() || []) : [];
       var esVoice = voices.find(function(v) {
-        return v.lang.startsWith("es") && (v.name.includes("Natural") || v.name.includes("Mónica") || v.name.includes("Helena") || v.name.includes("Laura") || v.name.includes("Pablo"));
-      }) || voices.find(function(v) { return v.lang.startsWith("es"); });
+        return v.lang && v.lang.indexOf("es") === 0 && (v.name.indexOf("Natural") !== -1 || v.name.indexOf("Mónica") !== -1 || v.name.indexOf("Helena") !== -1 || v.name.indexOf("Laura") !== -1 || v.name.indexOf("Pablo") !== -1);
+      }) || voices.find(function(v) { return v.lang && v.lang.indexOf("es") === 0; });
 
       if (esVoice) {
         utter.voice = esVoice;

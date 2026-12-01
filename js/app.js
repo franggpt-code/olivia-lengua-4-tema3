@@ -6,7 +6,7 @@
 
 class LenguaApp {
   constructor() {
-    this.data = window.LENGUA_DATA;
+    this.data = window.LENGUA_DATA || (typeof LENGUA_DATA !== "undefined" ? LENGUA_DATA : null);
     this.currentView = "home";
     this.studentName = "Olivia";
     this.stars = 0;
@@ -84,6 +84,11 @@ class LenguaApp {
 
   // Inicialización global
   init() {
+    this.detectFlexGapSupport();
+    if (!this.data) {
+      console.error("LENGUA_DATA no está cargado.");
+      return;
+    }
     this.loadState();
     this.updateHeaderStats();
     this.renderHome();
@@ -97,6 +102,78 @@ class LenguaApp {
       window.soundManager.soundEnabled = this.soundEnabled;
       window.soundManager.voiceEnabled = this.voiceEnabled;
     }
+  }
+
+  // Detección de soporte Flexbox gap (necesario en iOS 12.5.8 / Safari < 14.1)
+  detectFlexGapSupport() {
+    try {
+      if (!document || !document.createElement || !document.body) return;
+      const flex = document.createElement("div");
+      flex.style.display = "flex";
+      flex.style.flexDirection = "column";
+      flex.style.rowGap = "1px";
+      flex.style.position = "absolute";
+      flex.style.visibility = "hidden";
+      flex.appendChild(document.createElement("div"));
+      flex.appendChild(document.createElement("div"));
+      document.body.appendChild(flex);
+      const isSupported = flex.scrollHeight === 1;
+      document.body.removeChild(flex);
+      if (!isSupported && document.documentElement && document.documentElement.classList) {
+        document.documentElement.classList.add("no-flex-gap");
+      }
+    } catch (e) {
+      if (document.documentElement && document.documentElement.classList) {
+        document.documentElement.classList.add("no-flex-gap");
+      }
+    }
+  }
+
+  scrollToTop() {
+    try {
+      if ("scrollBehavior" in document.documentElement.style) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        window.scrollTo(0, 0);
+      }
+    } catch (e) {
+      if (window.scrollTo) window.scrollTo(0, 0);
+    }
+  }
+
+  launchConfetti(opts) {
+    if (!window.confetti) return;
+    try {
+      const cfg = Object.assign({ useWorker: false }, opts || {});
+      window.confetti(cfg);
+    } catch (e) {
+      console.warn("Confetti no disponible", e);
+    }
+  }
+
+  speakCurrentMissionQuestion() {
+    if (!window.soundManager || !this.data) return;
+    const mission = this.data.missions.find(m => m.id === this.missionsState.currentMissionId);
+    const q = mission && mission.questions[this.missionsState.currentQuestionIndex];
+    if (q) window.soundManager.speak(q.question, true);
+  }
+
+  speakExamContext() {
+    if (!window.soundManager || !this.data) return;
+    const exam = this.data.exams[this.examState.activeExamId];
+    if (exam && exam.context) window.soundManager.speak(exam.context, true);
+  }
+
+  speakCurrentExamQuestion() {
+    if (!window.soundManager || !this.data) return;
+    const exam = this.data.exams[this.examState.activeExamId];
+    const q = exam && exam.questions[this.examState.currentQuestionIndex];
+    if (q) window.soundManager.speak(q.question, true);
+  }
+
+  speakCurrentExpressQuestion() {
+    if (!window.soundManager || !this.expressState.currentQuestion) return;
+    window.soundManager.speak(this.expressState.currentQuestion.q, true);
   }
 
   // Carga y guardado local de progreso
@@ -205,7 +282,7 @@ class LenguaApp {
     });
 
     this.currentView = viewId;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    this.scrollToTop();
 
     if (viewId === "home") this.renderHome();
     if (viewId === "misiones") this.renderMissionsList();
@@ -593,7 +670,7 @@ class LenguaApp {
         <h3 class="text-lg sm:text-xl font-black text-slate-900 leading-snug mb-3">
           ${q.question}
         </h3>
-        <button onclick="window.soundManager.speak('${q.question.replace(/'/g, "\\'")}')" class="text-xs text-amber-700 hover:text-amber-900 font-bold mb-6 flex items-center gap-1">
+        <button type="button" onclick="app.speakCurrentMissionQuestion()" class="text-xs text-amber-700 hover:text-amber-900 font-bold mb-6 flex items-center gap-1">
           🗣️ Escuchar en voz alta
         </button>
 
@@ -836,9 +913,7 @@ class LenguaApp {
       this.missionsState.completed[mission.id] = true;
       this.addStars(5);
       this.saveState();
-      if (window.confetti) {
-        window.confetti({ particleCount: 80, spread: 60, origin: { y: 0.6 } });
-      }
+      this.launchConfetti({ particleCount: 80, spread: 60, origin: { y: 0.6 } });
       if (window.soundManager) window.soundManager.playSuccess();
     }
 
@@ -1182,7 +1257,7 @@ class LenguaApp {
             <span>📜</span> <span>Lectura del caso práctico</span>
           </span>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="window.soundManager.speak(\`${exam.context.replace(/`/g, '').replace(/\$/g, '')}\`)" class="text-[11px] font-black text-amber-800 hover:text-amber-900 bg-white px-2.5 py-1 rounded-lg border border-amber-300">
+            <button type="button" onclick="app.speakExamContext()" class="text-[11px] font-black text-amber-800 hover:text-amber-900 bg-white px-2.5 py-1 rounded-lg border border-amber-300">
               🗣️ Escuchar
             </button>
             <button type="button" id="btn-toggle-context" onclick="app.toggleExamContext()" class="text-[11px] font-black text-amber-900 bg-white px-2.5 py-1 rounded-lg border border-amber-300">
@@ -1215,7 +1290,7 @@ class LenguaApp {
         <h3 class="text-lg sm:text-xl font-black text-slate-900 leading-snug mb-3">
           ${q.question}
         </h3>
-        <button onclick="window.soundManager.speak('${q.question.replace(/'/g, "\\'")}')" class="text-xs text-amber-700 hover:text-amber-900 font-bold mb-6 flex items-center gap-1">
+        <button type="button" onclick="app.speakCurrentMissionQuestion()" class="text-xs text-amber-700 hover:text-amber-900 font-bold mb-6 flex items-center gap-1">
           🗣️ Escuchar en voz alta
         </button>
 
@@ -1668,8 +1743,8 @@ class LenguaApp {
       const awardedStars = Math.round(finalGrade * 2);
       this.addStars(awardedStars);
       if (window.soundManager) window.soundManager.playSuccess();
-      if (finalGrade >= 8 && window.confetti) {
-        window.confetti({ particleCount: 120, spread: 80, origin: { y: 0.5 } });
+      if (finalGrade >= 8) {
+        this.launchConfetti({ particleCount: 120, spread: 80, origin: { y: 0.5 } });
       }
     } else {
       if (window.soundManager) window.soundManager.playError();
@@ -1838,7 +1913,7 @@ class LenguaApp {
         <h3 class="text-lg sm:text-xl font-black text-slate-900 leading-snug mb-3">
           ${q.q}
         </h3>
-        <button onclick="window.soundManager.speak('${q.q.replace(/'/g, "\\'")}')" class="text-xs text-amber-700 hover:text-amber-900 font-bold mb-6 flex items-center gap-1">
+        <button type="button" onclick="app.speakCurrentExpressQuestion()" class="text-xs text-amber-700 hover:text-amber-900 font-bold mb-6 flex items-center gap-1">
           🗣️ Escuchar en voz alta
         </button>
 
@@ -2108,9 +2183,7 @@ class LenguaApp {
     if (isNewHigh) {
       this.arcadeState.highScore = score;
       this.saveState();
-      if (window.confetti) {
-        window.confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
-      }
+      this.launchConfetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
     }
 
     const earnedStars = Math.floor(score / 50);
